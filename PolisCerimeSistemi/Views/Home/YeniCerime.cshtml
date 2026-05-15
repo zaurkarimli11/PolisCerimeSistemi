@@ -1,0 +1,74 @@
+﻿@model PolisCerimeSistemi.Models.Cerime
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h5 class="mb-0 text-uppercase" style="letter-spacing: 2px;">
+                        🚨 Elektron Protokol Tərtibi
+                    </h5>
+                </div>
+                <div class="card-body p-4 bg-light">
+                    <form asp-action="YeniCerime" method="post">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary small">Nəqliyyat Vasitəsinin Dövlət Qeydiyyat Nişanı</label>
+                            <input asp-for="AvtoNomre" class="form-control form-control-lg border-primary text-center fw-bold"
+                                   style="text-transform: uppercase; font-size: 1.5rem; letter-spacing: 3px;"
+                                   placeholder="10-XX-000" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary small">Sürücünün Adı</label>
+                                <input asp-for="SurucuAd" class="form-control" placeholder="Məs: Əli" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary small">Sürücünün Soyadı</label>
+                                <input asp-for="SurucuSoyad" class="form-control" placeholder="Məs: Məmmədov" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary small">Qayda Pozuntusunun Təsnifatı</label>
+                            <select asp-for="QaydaPozuntusu" class="form-select border-2">
+                                <option value="Sürət həddinin aşılması (10-20 km/saat)">Sürət həddinin aşılması (10-20 km/saat)</option>
+                                <option value="İşıqforun qırmızı işığında keçid">İşıqforun qırmızı işığında keçid</option>
+                                <option value="Yol nişanlarının tələbinə məhəl qoymamaq">Yol nişanlarının tələbinə məhəl qoymamaq</option>
+                                <option value="Təhlükəsizlik kəmərindən istifadə etməmək">Təhlükəsizlik kəmərindən istifadə etməmək</option>
+                                <option value="Sükan arxasında telefondan istifadə">Sükan arxasında telefondan istifadə</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary small">Tətbiq Olunan Cərimə (AZN)</label>
+                            <div class="input-group">
+                                <input asp-for="Mebleq" type="number" class="form-control form-control-lg fw-bold text-danger" required>
+                                <span class="input-group-text bg-danger text-white">₼</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dark btn-lg shadow">Sisteme Təsdiqlə</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Geri qayıt</a>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="card-footer text-center text-muted small py-2">
+                    Daxili İşlər Nazirliyi - Təhlükəsiz Şəhər Sistemi
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #f4f7f6; }
+    .card { border-left: 5px solid #000; }
+    input:focus, select:focus {
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        border-color: #333 !important;
+    }
+</style>

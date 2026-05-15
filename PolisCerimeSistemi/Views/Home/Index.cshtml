@@ -1,0 +1,52 @@
+﻿@model List<PolisCerimeSistemi.Models.Cerime>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-dark text-white rounded shadow">
+        <h4 class="m-0">🚔 DYP - Elektron Cərimə Portalı</h4>
+        <a asp-action="YeniCerime" class="btn btn-warning fw-bold">YENİ PROTOKOL</a>
+    </div>
+
+    <table class="table table-bordered shadow-sm bg-white text-center">
+        <thead class="table-primary">
+            <tr>
+                <th>S/s</th>
+                <th>Nömrə</th>
+                <th>Ad</th>
+                <th>Soyad</th>
+                <th>Cərimə Növü</th>
+                <th>Məbləğ</th>
+                <th>Status</th>
+                <th>Əməliyyat</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int s = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.Odenilib ? "" : "table-light")">
+                    <td>@s</td>
+                    <td class="fw-bold">@item.AvtoNomre.ToUpper()</td>
+                    <td>@item.SurucuAd</td>
+                    <td>@item.SurucuSoyad</td>
+                    <td><small>@item.QaydaPozuntusu</small></td>
+                    <td class="text-danger fw-bold">@item.Mebleq AZN</td>
+                    <td>
+                        <span class="badge @(item.Odenilib ? "bg-success" : "bg-danger")">
+                            @(item.Odenilib ? "ÖDƏNİLİB" : "GÖZLƏYİR")
+                        </span>
+                    </td>
+                    <td>
+                        @if (!item.Odenilib)
+                        {
+                            <a asp-action="Ode" asp-route-id="@item.Id" class="btn btn-sm btn-success">Ödə</a>
+                        }
+                        <a asp-action="Sil" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Silinsin?')">Sil</a>
+                    </td>
+                </tr>
+                s++;
+            }
+        </tbody>
+    </table>
+</div>
